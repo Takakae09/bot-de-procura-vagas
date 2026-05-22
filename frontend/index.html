@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobFlow Auto - Automação Profissional de Vagas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <!-- Layout Principal -->
+  <div class="app-container">
+    
+    <!-- Sidebar de Navegação -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-wrapper">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-text">JobFlow <span class="logo-highlight">Auto</span></span>
+        </div>
+        <div class="status-indicator-wrapper">
+          <span class="status-pulse idle" id="botStatusPulse"></span>
+          <span class="status-label" id="botStatusText">Bot: Ocioso</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-tab="dashboard">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Painel Geral</span>
+        </button>
+        <button class="menu-item" data-tab="jobs">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+          <span>Vagas Capturadas</span>
+        </button>
+        <button class="menu-item" data-tab="console">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" y1="19" x2="20" y2="19" />
+          </svg>
+          <span>Console do Bot</span>
+        </button>
+        <button class="menu-item" data-tab="settings">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Configurações</span>
+        </button>
+        <button class="menu-item" data-tab="history">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <polyline points="3 3 3 8 8 8" />
+            <line x1="12" y1="7" x2="12" y2="12" />
+            <line x1="12" y1="12" x2="16" y2="14" />
+          </svg>
+          <span>Histórico</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggleBtn" title="Alternar Tema">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="themeToggleText">Light Mode</span>
+        </button>
+        <div class="developer-credit">
+          <p>Desenvolvido para Portfólio</p>
+          <span class="portfolio-tag">Fullstack Jr</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- Cabeçalho do Painel -->
+      <header class="content-header">
+        <div>
+          <h1 id="pageTitle">Painel de Controle</h1>
+          <p id="pageDescription">Monitore a captação de vagas e configure suas automações.</p>
+        </div>
+        <div class="quick-actions" style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary" id="quickScrapeBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            Pesquisar Vagas
+          </button>
+          <button class="btn btn-primary" id="quickApplyAllBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            Auto-Aplicar em Lote
+          </button>
+        </div>
+
+      </header>
+
+      <!-- SEÇÃO: DASHBOARD -->
+      <section class="tab-content active" id="tab-dashboard">
+        <!-- Grid de Estatísticas -->
+        <div class="stats-grid">
+          <div class="stat-card glass-panel animate-fade-in">
+            <div class="stat-header">
+              <span class="stat-title">Vagas Encontradas</span>
+              <div class="stat-icon-wrapper blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stat-number" id="statTotalJobs">0</div>
+            <div class="stat-meta">Vagas no banco de dados</div>
+          </div>
+
+          <div class="stat-card glass-panel animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="stat-header">
+              <span class="stat-title">Candidaturas</span>
+              <div class="stat-icon-wrapper green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stat-number" id="statApplied">0</div>
+            <div class="stat-meta" id="statApplyRate">Taxa de sucesso: 0%</div>
+          </div>
+
+          <div class="stat-card glass-panel animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="stat-header">
+              <span class="stat-title">Favoritas</span>
+              <div class="stat-icon-wrapper pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="stat-number" id="statFavorites">0</div>
+            <div class="stat-meta">Vagas salvas para depois</div>
+          </div>
+        </div>
+
+        <!-- Layout de duas colunas: Vagas Recentes & Console Rápido -->
+        <div class="dashboard-grid">
+          
+          <!-- Vagas Recentes -->
+          <div class="glass-panel main-column animate-fade-in" style="animation-delay: 0.3s;">
+            <div class="panel-header">
+              <h2>Vagas Recentes Disponíveis</h2>
+              <button class="btn-link" id="viewAllJobsLink">Ver todas →</button>
+            </div>
+            <div class="job-list-compact" id="recentJobList">
+              <!-- Preenchido dinamicamente via JS -->
+              <div class="loading-spinner">Carregando vagas...</div>
+            </div>
+          </div>
+
+          <!-- Console Rápido -->
+          <div class="glass-panel side-column animate-fade-in" style="animation-delay: 0.4s;">
+            <div class="panel-header">
+              <h2>Mini Console do Bot</h2>
+              <span class="live-badge">Ao Vivo</span>
+            </div>
+            <div class="console-box compact" id="miniConsole">
+              <div class="console-line system">[SISTEMA] Aguardando comandos da automação...</div>
+            </div>
+            <div class="console-actions">
+              <button class="btn btn-primary btn-sm" id="miniScrapeBtn">Pesquisar Vagas</button>
+              <button class="btn btn-secondary btn-sm" id="goToConsoleTabBtn">Console Completo</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SEÇÃO: VAGAS CAPTURADAS -->
+      <section class="tab-content" id="tab-jobs">
+        <!-- Filtros e Busca -->
+        <div class="filter-bar glass-panel animate-fade-in">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="jobSearchInput" placeholder="Pesquisar por cargo, empresa ou localização...">
+          </div>
+          
+          <div class="filter-groups">
+            <button class="filter-tag active" data-filter="all">Todas</button>
+            <button class="filter-tag" data-filter="found">Encontradas</button>
+            <button class="filter-tag" data-filter="applied">Candidatadas</button>
+            <button class="filter-tag" data-filter="favorites">Favoritas</button>
+          </div>
+        </div>
+
+        <!-- Grid Principal de Vagas -->
+        <div class="jobs-grid" id="jobsGrid">
+          <!-- Preenchido via JS -->
+        </div>
+
+        <div id="jobsEmptyState" class="empty-state glass-panel hidden">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <h3>Nenhuma vaga encontrada</h3>
+          <p>Tente ajustar seus termos de busca ou inicie uma nova varredura com o Bot.</p>
+          <button class="btn btn-primary" id="emptyStateScrapeBtn">Pesquisar Vagas Agora</button>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: CONSOLE COMPLETO -->
+      <section class="tab-content" id="tab-console">
+        <div class="terminal-container glass-panel animate-fade-in">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="terminal-title">jobflow-automation-console ~ pw-bot</div>
+            <div class="terminal-actions">
+              <button class="terminal-btn" id="clearConsoleBtn" title="Limpar Console">Limpar</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="fullConsole">
+            <div class="console-line system">[SISTEMA] Console de monitoramento de automação pronto.</div>
+            <div class="console-line info">[INFO] Clique em "Pesquisar Vagas" ou execute uma candidatura de vaga Sandbox para ver os logs do Playwright.</div>
+          </div>
+        </div>
+
+        <div class="console-footer-actions animate-fade-in" style="display: flex; gap: 15px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+          <div style="display: flex; gap: 12px;">
+            <button class="btn btn-secondary" id="consoleScrapeBtn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+              </svg>
+              Iniciar Varredura Completa do Bot
+            </button>
+            <button class="btn btn-primary" id="consoleApplyAllBtn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+              Auto-Aplicar em Lote (Sandbox)
+            </button>
+          </div>
+          <div class="console-status-text">
+            <span>Status: <strong id="consoleBotStatus">Ocioso</strong></span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SEÇÃO: CONFIGURAÇÕES -->
+      <section class="tab-content" id="tab-settings">
+        <div class="settings-layout">
+          
+          <!-- Formulário de Configurações -->
+          <div class="glass-panel animate-fade-in">
+            <div class="panel-header">
+              <h2>Dados Pessoais para Auto-Apply</h2>
+            </div>
+            <form id="settingsForm" class="settings-form">
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="settingsName">Nome Completo</label>
+                  <input type="text" id="settingsName" required placeholder="João Silva">
+                </div>
+                <div class="form-group">
+                  <label for="settingsEmail">E-mail</label>
+                  <input type="email" id="settingsEmail" required placeholder="joao.silva@example.com">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="settingsLinkedIn">Perfil do LinkedIn</label>
+                <input type="text" id="settingsLinkedIn" required placeholder="https://linkedin.com/in/joaosilva">
+              </div>
+
+              <div class="form-group">
+                <label for="settingsResume">Caminho Absoluto do Currículo (PDF)</label>
+                <input type="text" id="settingsResume" required placeholder="C:\caminho\seu_curriculo.pdf">
+                <span class="field-help">Se deixado em branco, geraremos um PDF simulado de teste no diretório do projeto.</span>
+              </div>
+
+              <div class="form-group">
+                <label>Filtros do Bot</label>
+                <div class="checkbox-group-wrapper">
+                  <label class="custom-checkbox">
+                    <input type="checkbox" id="settingsRemote" checked>
+                    <span class="checkbox-box"></span>
+                    <span>Filtrar vagas exclusivamente remotas</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Salvar Configurações</button>
+            </form>
+          </div>
+
+          <!-- Configuração de Palavras-Chave -->
+          <div class="glass-panel animate-fade-in" style="animation-delay: 0.15s;">
+            <div class="panel-header">
+              <h2>Palavras-chave de Busca</h2>
+            </div>
+            <p class="section-desc">O bot utilizará os termos abaixo para vasculhar as APIs públicas e simulações de vagas.</p>
+            
+            <div class="keyword-manager">
+              <div class="keyword-tags-container" id="keywordsContainer">
+                <!-- Preenchido dinamicamente -->
+              </div>
+              <div class="keyword-input-wrapper">
+                <input type="text" id="newKeywordInput" placeholder="Adicionar nova palavra-chave... (Ex: React Junior)">
+                <button class="btn btn-secondary" id="addKeywordBtn">Adicionar</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SEÇÃO: HISTÓRICO -->
+      <section class="tab-content" id="tab-history">
+        <div class="glass-panel animate-fade-in">
+          <div class="panel-header">
+            <h2>Histórico de Atividades</h2>
+            <button class="btn btn-secondary btn-sm" id="refreshHistoryBtn">Atualizar Histórico</button>
+          </div>
+          
+          <div class="history-timeline-container" id="historyTimeline">
+            <!-- Linhas de histórico inseridas via JS -->
+            <div class="loading-spinner">Buscando histórico...</div>
+          </div>
+          
+          <div id="historyEmptyState" class="empty-state hidden">
+            <h3>Sem histórico registrado</h3>
+            <p>Suas ações de favoritados, raspagem e candidaturas automatizadas aparecerão aqui.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal Visual de Sucesso de Candidatura (Visualizar comprovante) -->
+  <div class="modal-overlay hidden" id="screenshotModal">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3>Comprovante de Candidatura Playwright</h3>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Abaixo está a captura de tela capturada pelo Playwright após concluir o envio do formulário Sandbox.</p>
+        <div class="screenshot-wrapper">
+          <img id="modalScreenshotImg" src="" alt="Comprovante de Candidatura">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

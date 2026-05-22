@@ -1,0 +1,81 @@
+{
+  "settings": {
+    "fullName": "caio luan matos de sousa",
+    "email": "caioluanmatos909@gmail.com",
+    "linkedIn": "https://www.linkedin.com/in/desenvolvendofrontcaioluan/",
+    "resumePath": "\"C:\\Users\\pplay\\Downloads\\Front-end.pdf\"",
+    "keywords": [
+      "Front-end Junior",
+      "Estágio Front-end",
+      "Desenvolvedor JavaScript"
+    ],
+    "isRemote": true
+  },
+  "jobs": [
+    {
+      "id": "scraped-1779463441270-512",
+      "title": "Desenvolvedor Web Front-end Jr. (Desenvolvedor JavaScript)",
+      "company": "GFT Technologies",
+      "location": "Remoto (Brasil)",
+      "url": "https://www.linkedin.com/jobs/search?q=Desenvolvedor%20JavaScript",
+      "source": "RemoteOK",
+      "dateFound": "2026-05-22T15:24:01.271Z",
+      "isFavorite": false,
+      "status": "Found"
+    },
+    {
+      "id": "scraped-1779463440253-787",
+      "title": "Estágio em React.js (Estágio Front-end)",
+      "company": "CI&T",
+      "location": "Remoto (Brasil)",
+      "url": "https://www.linkedin.com/jobs/search?q=Est%C3%A1gio%20Front-end",
+      "source": "RemoteOK",
+      "dateFound": "2026-05-22T15:24:00.254Z",
+      "isFavorite": false,
+      "status": "Found"
+    },
+    {
+      "id": "scraped-1779463439250-892",
+      "title": "Estágio em React.js (Front-end Junior)",
+      "company": "Turing",
+      "location": "Remoto (Brasil)",
+      "url": "https://www.linkedin.com/jobs/search?q=Front-end%20Junior",
+      "source": "LinkedIn (Simulado)",
+      "dateFound": "2026-05-22T15:23:59.250Z",
+      "isFavorite": false,
+      "status": "Found"
+    },
+    {
+      "id": "sandbox-demo-1",
+      "title": "Desenvolvedor Front-end Júnior (React)",
+      "company": "ByteCraft Studio",
+      "location": "Remoto",
+      "url": "http://localhost:3000/sandbox/job/sandbox-demo-1",
+      "source": "Sandbox Board",
+      "dateFound": "2026-05-22T12:00:00.000Z",
+      "isFavorite": true,
+      "status": "Found"
+    },
+    {
+      "id": "sandbox-demo-2",
+      "title": "Estágio em Desenvolvimento Web HTML/CSS/JS",
+      "company": "Nexus Solutions",
+      "location": "Remoto",
+      "url": "http://localhost:3000/sandbox/job/sandbox-demo-2",
+      "source": "Sandbox Board",
+      "dateFound": "2026-05-22T12:15:00.000Z",
+      "isFavorite": true,
+      "status": "Found"
+    }
+  ],
+  "history": [
+    {
+      "id": "hist-1779463912142",
+      "jobId": "sandbox-demo-2",
+      "jobTitle": "Estágio em Desenvolvimento Web HTML/CSS/JS",
+      "company": "Nexus Solutions",
+      "action": "Vaga adicionada aos favoritos",
+      "timestamp": "2026-05-22T15:31:52.142Z"
+    }
+  ]
+}
