@@ -2,7 +2,6 @@
 
 O **JobFlow Auto** é um sistema completo e de nível profissional para automação, agregação e candidatura automática a vagas de desenvolvedor front-end júnior e estágio. 
 
-Projetado como um **projeto de destaque para portfólio de Desenvolvedor Full-Stack Júnior**, este sistema une conceitos avançados de desenvolvimento de software em uma interface web espetacular com estética **Glassmorphic/Acrylic**, suporte nativo a temas (Dark/Light) e console em tempo real.
 
 ---
 
