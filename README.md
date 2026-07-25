@@ -96,7 +96,7 @@ Para causar o melhor impacto visual ao apresentar o projeto a um recrutador ou e
 
 ---
 
-## 💎 Destaques de Arquitetura (O que falar nas entrevistas!)
+## 💎 Destaques de Arquitetura 
 
 - **Server-Sent Events (SSE)**: Explique que optou por SSE ao invés de WebSockets para o terminal pois o fluxo de logs é estritamente unidirecional (do servidor para a tela), reduzindo o consumo de recursos e eliminando bibliotecas externas pesadas (como Socket.io), mantendo o código leve e com excelente latência.
 - **Digitação Humanizada**: Explique a implementação de um loop assíncrono para digitar caractere por caractere com atrasos variados (`Math.random()`), uma técnica padrão no mercado para evitar o bloqueio de formulários por detecção de comportamento de máquina.
